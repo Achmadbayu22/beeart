@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Copa Gabana Parfum — Toko Parfum</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+  :root{
+    --orange:#ff7a00;
+    --orange-600:#ff6a00;
+    --orange-700:#eb5f00;
+    --amber:#ffb84d;
+    --bg:#0f0f10;
+    --card:#151617;
+    --muted:#9aa0a6;
+    --text:#e8eaed;
+    --line:#26282b;
+    --accent:#fff3e6;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; background:linear-gradient(180deg,#0e0e0f,#131415 30%,#0e0e10 100%); color:var(--text); font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto; -webkit-font-smoothing:antialiased}
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  button{font:inherit}
+
+  /* Header */
+  .header{
+    position:sticky; top:0; z-index:1000; backdrop-filter: blur(10px);
+    background:rgba(10,10,10,.6); border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1200px; margin:0 auto; padding:14px 18px; display:flex; align-items:center; gap:16px;
+  }
+  .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+  .brand img{width:42px; height:42px; border-radius:12px; object-fit:cover; background:#222; border:1px solid var(--line)}
+  .brand .name{font-family:'Roboto'; letter-spacing:.3px}
+  .badge{font-size:12px; padding:3px 8px; border-radius:999px; background:linear-gradient(135deg,var(--orange),var(--amber)); color:#111; font-weight:700}
+
+  .menu{margin-left:auto; display:flex; gap:10px; align-items:center}
+  .menu a,.menu button{
+    padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:#121314; color:var(--text);
+  }
+  .menu a:hover,.menu button:hover{border-color:#2c2f33}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--orange),var(--amber)); border:none; color:#111; font-weight:700;
+  }
+  .icon-btn{display:inline-flex; align-items:center; gap:10px}
+  .cart-indicator{background:#111; border:1px solid var(--line); padding:8px 12px; border-radius:12px}
+  .cart-indicator .count{background:var(--orange); color:#111; font-weight:800; font-size:12px; padding:2px 8px; border-radius:999px; margin-left:8px}
+
+  /* Hero */
+  .hero{
+    max-width:1200px; margin:28px auto 22px; padding:28px 18px; display:grid; grid-template-columns:1.25fr .9fr; gap:26px;
+  }
+  .hero-card{
+    background:radial-gradient(1200px 600px at -20% -40%, rgba(255,122,0,.24), transparent 50%) , #0f1011;
+    border:1px solid var(--line); border-radius:28px; padding:26px; box-shadow:var(--shadow);
+  }
+  .hero h1{font-family:'Playfair Display',serif; font-size:46px; line-height:1.14; margin:10px 0 6px}
+  .hero p{color:var(--muted); margin:12px 0 16px}
+  .hero .actions{display:flex; gap:12px; flex-wrap:wrap}
+  .hero .tagrow{margin-top:10px; display:flex; gap:8px; flex-wrap:wrap}
+  .chip{padding:6px 10px; border-radius:999px; background:#191a1c; border:1px solid var(--line); color:#ffddb0}
+  .hero-visual{
+    background:linear-gradient(135deg,#1a1b1e, #101113); border:1px solid var(--line);
+    border-radius:28px; padding:14px; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow);
+  }
+  .hero-visual img{width:100%; max-width:430px; border-radius:20px; border:1px solid #222}
+
+  /* Section title */
+  .section{max-width:1200px; margin:24px auto; padding:0 18px}
+  .section h2{font-family:'Playfair Display',serif; font-size:32px; margin:0 0 8px}
+  .section .sub{color:var(--muted); margin-bottom:14px}
+
+  /* Category grid */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:992px){ .grid{grid-template-columns:repeat(2,1fr)} .hero{grid-template-columns:1fr; } }
+  @media (max-width:640px){ .grid{grid-template-columns:1fr} .hero h1{font-size:34px} .menu a{display:none} .menu .show-mobile{display:inline-flex} }
+
+  .card{
+    background:linear-gradient(180deg,#121314, #0f1011); border:1px solid var(--line);
+    border-radius:18px; padding:14px; display:flex; flex-direction:column; gap:12px; transition:transform .18s ease, border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-2px); border-color:#2b2d31}
+  .thumb{position:relative; aspect-ratio: 4/3; background:#1a1b1e; border:1px solid #202124; border-radius:12px; overflow:hidden}
+  .thumb img{width:100%; height:100%; object-fit:cover}
+  .pill{position:absolute; top:10px; left:10px; background:rgba(255,122,0,.12); color:#ffb35e; border:1px solid rgba(255,122,0,.25); font-size:12px; padding:5px 8px; border-radius:999px}
+  .title{font-weight:700}
+  .muted{color:var(--muted)}
+  .actions-row{display:flex; gap:10px; margin-top:auto}
+  .btn{padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:#151617; color:var(--text); cursor:pointer}
+  .btn:hover{border-color:#2d2f33}
+  .btn-ghost{background:#121314}
+  .btn-orange{background:linear-gradient(135deg,var(--orange),var(--amber)); border:none; color:#111; font-weight:800}
+
+  /* Catalog tabs */
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .tab{padding:8px 12px; border:1px solid var(--line); border-radius:999px; background: #899499; cursor:pointer}
+  .tab.active{border-color:#eb5f00; background:rgba(255,122,0,.5); color:white}
+
+  /* Product grid */
+  .prod-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media(max-width:992px){ .prod-grid{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:640px){ .prod-grid{grid-template-columns:1fr} }
+
+  /* Cart drawer */
+  .cart-drawer{
+    position:fixed; top:0; right:0; width:380px; max-width:92vw; height:100vh; background:#0f1011;
+    border-left:1px solid var(--line); box-shadow:var(--shadow); transform:translateX(102%);
+    transition:transform .25s ease; z-index:2000; display:flex; flex-direction:column;
+  }
+  .cart-drawer.open{transform:none}
+  .cart-head{padding:14px 16px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between}
+  .cart-body{flex:1; overflow:auto; padding:12px 14px; display:flex; flex-direction:column; gap:10px}
+  .cart-item{display:grid; grid-template-columns:64px 1fr auto; gap:10px; border:1px solid var(--line); border-radius:14px; padding:10px; background:#121314}
+  .cart-item img{width:64px; height:64px; object-fit:cover; border-radius:10px; border:1px solid #1e2023}
+  .cart-foot{border-top:1px solid var(--line); padding:12px 14px; display:grid; gap:10px}
+  .sum-row{display:flex; justify-content:space-between; color:#ffdaaa; font-weight:700}
+  .input, select, textarea{width:100%; background:#111214; border:1px solid #242628; color:var(--text); padding:10px 12px; border-radius:10px}
+  textarea{min-height:90px; resize:vertical}
+
+  /* Modal */
+  .modal{position:fixed; inset:0; background:rgba(0,0,0,.6); backdrop-filter:blur(2px); display:none; align-items:center; justify-content:center; z-index:2500}
+  .modal.open{display:flex}
+  .modal-card{width:600px; max-width:92vw; background:#0f1011; border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:var(--shadow)}
+  .modal-h{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px}
+  .modal-grid{display:grid; grid-template-columns:160px 1fr; gap:14px}
+  @media(max-width:640px){ .modal-grid{grid-template-columns:1fr} }
+  .price-tag{font-weight:800; color:#ffd2a0}
+
+  /* About & footer */
+  .about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:16px}
+  @media(max-width:992px){ .about-grid{grid-template-columns:1fr} }
+  .map-card{background:#101113; border:1px solid var(--line); border-radius:16px; padding:12px; display:grid; gap:10px}
+  .branch{display:flex; justify-content:space-between; gap:10px; align-items:center; padding:10px 12px; border:1px dashed #2a2c31; border-radius:12px}
+  .branch .go{background:#151617; border:1px solid var(--line); padding:8px 10px; border-radius:10px}
+  footer{margin-top:26px; border-top:1px solid var(--line); color:#aeb4bb}
+  .foot{max-width:1200px; margin:0 auto; padding:16px 18px; display:flex; gap:10px; justify-content:space-between; align-items:center; flex-wrap:wrap}
+  .social{display:flex; gap:8px}
+  .social a{padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:#121314}
+  
+/* === Modal Overlay === */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 1000; 
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+/* === Modal Card Content === */
+.modal-content {
+  background: #fff; 
+  margin: 5% auto;
+  border-radius: 12px;
+  max-width: 500px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease;
+}
+
+/* === Close Button === */
+.close {
+  position: absolute;
+  right: 15px; top: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff6f00;   /* WARNA ORANGE */
+  cursor: pointer;
+}
+
+/* === Card Style === */
+.modal-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-body h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #333;
+}
+
+.modal-body p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+}
+
+/* Animasi */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <nav class="nav">
+    <!-- Ganti logo (src) & nama toko di sini -->
+    <div class="brand">
+      <img id="logoImg" src="LOGO.jpg" alt="Logo">
+      <div>
+        <div class="name">COPA GABANA PARFUM</div>
+      </div>
+    </div>
+
+    <div class="menu">
+      <a href="#home">Home</a>
+      <a href="#catalog">Katalog</a>
+      <a href="#about">Tentang</a>
+      <a id="chatCS" class="show-mobile icon-btn" href="#" target="_blank"><i class="fa-brands fa-whatsapp"></i> Chat CS</a>
+      <button class="icon-btn" id="openCart"><i class="fa-solid fa-bag-shopping"></i> <span class="cart-indicator">Keranjang <span class="count" id="cartCount">0</span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero">
+  <div class="hero-card">
+    <div class="chip"><i class="fa-solid fa-star"></i> New Scent Curation</div>
+    <h1>Racikan Wangi Kelas <em>Luxury</em>, Harga Tetap Bersahabat</h1>
+    <p>Nikmati berbagai aroma parfum terbaik di Copa Gabana Parfum .</strong>. Checkout praktis via WhatsApp.</p>
+    <div class="actions">
+      <a href="#catalog" class="btn btn-orange"><i class="fa-solid fa-magnifying-glass"></i> Lihat Katalog</a>
+    </div>
+    <div class="tagrow">
+      <span class="chip">Harga Terjangkau</span>
+      <span class="chip">Kualitas Terbaik</span>
+      <span class="chip">Banyak Pilihan Aroma</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <!-- Ganti gambar hero di sini -->
+    <img id="heroImg" src="HERO.jpg" alt="Hero">
+  </div>
+</section>
+
+<!-- CG SERIES -->
+<section id="cgseries" class="section">
+  <h2 class="section-title">CG Series</h2>
+  <div class="sub">Premium Quality</div>
+  <div id="cgseriesGrid" class="grid"></div>
+</section>
+
+<!-- ============ KATALOG ============ -->
+<section id="catalog" class="section">
+  <h2>Katalog Utama</h2>
+  <div class="sub">Pilih kategori untuk melihat varian lengkap</div>
+
+  <!-- Kategori grid -->
+  <div class="grid" id="categoryGrid">
+    <!-- Card kategori di-render via JS -->
+  </div>
+
+  <!-- Tabs produk -->
+  <div style="margin-top:18px" id="tabsWrap">
+    <div class="tabs" id="tabs"></div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TENTANG ============ -->
+<section id="about" class="section">
+  <h2>Tentang Copa Gabana Parfum</h2>
+  <div class="sub">Rumah wewangian modern dengan Kualitas Aroma Terbaik</div>
+
+  <div class="about-grid">
+    <div class="card">
+      <h3 style="margin:4px 0 8px">Cerita Kami</h3>
+      <p class="muted">Sejak awal, kami percaya wangi adalah cara paling halus untuk bercerita. Di Copa Gabana Parfum, Anda bebas meracik kisah: pilih aroma, tentukan volume, pilih botol, dan kami siapkan dengan standar higienis dan bahan berkualitas.</p>
+      <div class="chip" style="margin-top:8px">100% food-grade alcohol</div>
+      <div class="chip" style="margin-top:8px">Botol luxury collection</div>
+      <div class="chip" style="margin-top:8px">Gratis konsultasi aroma</div>
+      <div style="margin-top:12px; display:flex; gap:10px">
+        <a class="btn btn-orange" href="#catalog"><i class="fa-solid fa-store"></i> Belanja Sekarang</a>
+        <a class="btn" id="btnIG" href="#" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <h3 style="margin:4px 0 8px">Cabang & Peta</h3>
+      <div id="branchList" style="display:grid; gap:10px">
+        <!-- Cabang di-render via JS -->
+      </div>
+      <small class="muted">Klik “Buka Maps” untuk navigasi ke cabang terdekat.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot">
+    <div>© <span id="yearNow"></span> Copa Gabana Parfum. All rights reserved.</div>
+    <div class="social">
+      <a id="socIG" href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      <a id="socTT" href="#" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+      <a id="socWA" href="#" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="mailto:hello@copagabana.id"><i class="fa-regular fa-envelope"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="cart-head">
+    <strong><i class="fa-solid fa-bag-shopping"></i> Keranjang</strong>
+    <div style="display:flex; gap:8px">
+      <button class="btn" id="clearCart"><i class="fa-regular fa-trash-can"></i> Bersihkan</button>
+      <button class="btn" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+
+  <div class="cart-body" id="cartItems">
+    <!-- Item keranjang via JS -->
+  </div>
+
+  <div class="cart-foot">
+    <div class="sum-row"><span>Subtotal</span><span id="subTotal">Rp0</span></div>
+    <div class="sum-row"><span>Ongkir (estimasi)</span><span id="shipFee">Rp0</span></div>
+    <div class="sum-row" style="font-size:18px"><span>Total</span><span id="grandTotal">Rp0</span></div>
+
+    <div style="display:grid; gap:8px; margin-top:6px">
+      <input class="input" id="custName" placeholder="Nama penerima">
+      <textarea id="custAddr" class="input" placeholder="Alamat lengkap & catatan (opsional)"></textarea>
+      <select id="shippingMethod" class="input">
+        <option value="Ambil di toko">Ambil di toko</option>
+        <option value="Kurir toko">Kurir toko</option>
+        <option value="JNE/SiCepat/AnterAja">JNE/SiCepat/AnterAja</option>
+      </select>
+      <select id="payMethod" class="input">
+        <option value="Transfer Bank">Transfer Bank</option>
+        <option value="E-Wallet (OVO/DANA/GoPay)">E-Wallet (OVO/DANA/GoPay)</option>
+        <option value="COD (khusus area tertentu)">COD (khusus area tertentu)</option>
+      </select>
+    </div>
+
+    <button class="btn btn-orange" id="checkoutBtn"><i class="fa-brands fa-whatsapp"></i> Checkout via WhatsApp</button>
+    <small class="muted">* WhatsApp akan memuat ringkasan pesanan otomatis.</small>
+  </div>
+</aside>
+
+<!-- POPUP / MODAL -->
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <div class="modal-card">
+      <div class="modal-thumb">
+        <img id="modalImg" src="" alt="Produk">
+      </div>
+      <div class="modal-body">
+        <h2 id="modalTitle">Nama Produk</h2>
+        <p id="modalDesc">Deskripsi lengkap produk ditampilkan di sini.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ MODAL (PERFUME CONFIG) ============ -->
+<div class="modal" id="perfumeModal">
+  <div class="modal-card">
+    <div class="modal-h">
+      <strong id="pfTitle">Konfigurasi Parfum</strong>
+      <button class="btn" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-grid">
+	
+      <div>
+        <div class="thumb"><img id="pfImg" src="" alt=""></div>
+      </div>
+      <div style="display:grid; gap:10px">
+        <div class="muted" id="pfDesc"></div>
+
+        <div style="display:grid; gap:6px">
+          <label>Harga per ml</label>
+          <select id="pfPriceMl" class="input">
+            <!-- opsi diisi JS (2000/2500/3000 dll)—berdasar produk -->
+          </select>
+        </div>
+
+        <div style="display:grid; gap:6px">
+          <label>Jumlah ml</label>
+          <input id="pfMl" class="input" type="number" min="1" step="1" value="30" />
+        </div>
+
+        <div style="display:grid; gap:6px">
+          <label>Pilih botol</label>
+          <select id="pfBottle" class="input"></select>
+          <small class="muted">Harga botol otomatis ditambahkan.</small>
+        </div>
+
+        <div class="price-tag">Estimasi: <span id="pfEstimate">Rp0</span></div>
+        <div style="display:flex; gap:8px">
+          <button class="btn" id="pfAddCart"><i class="fa-solid fa-cart-plus"></i> Tambah ke Keranjang</button>
+          <button class="btn btn-orange" id="pfBuyNow"><i class="fa-regular fa-credit-card"></i> Beli Sekarang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+/* =========================================================
+   ==== DATA TOKO & PRODUK — EDIT DI SINI ===================
+   ========================================================= */
+
+// Nomor WhatsApp admin (format internasional TANPA +)
+const ADMIN_WA = '6281775193986';
+
+// Socials & media
+const SOCIAL = {
+  instagram: 'https://instagram.com/yourbrand',
+  tiktok: 'https://tiktok.com/@yourbrand',
+  whatsapp: `https://wa.me/${ADMIN_WA}`
+};
+
+// Cabang toko (alamat + link maps). Tambah/ubah sesuka hati.
+const BRANCHES = [
+  {
+    name: 'Copa Gabana Parfum — KIG',
+    addr: 'Jl. Melati No. 1, Jakarta',
+    maps: 'https://www.google.com/maps?q=Jl.+Melati+No.+1,+Jakarta'
+  },
+  {
+    name: 'Copa Gabana Parfum — Belanak',
+    addr: 'Jl. Braga No. 20, Bandung',
+    maps: 'https://www.google.com/maps?q=Jl.+Braga+No.+20,+Bandung'
+  },
+  {
+    name: 'Copa Gabana Parfum — Jaksa agung',
+    addr: 'Jl. Tunjungan No. 3, Surabaya',
+    maps: 'https://www.google.com/maps?q=Jl.+Tunjungan+No.+3,+Surabaya'
+  }
+];
+
+// Master harga botol (tambahkan ukuran & harga)
+const BOTTLES = [
+  { id:'b3',  name:'Botol 3 ml',  size:3,  price:3000 },
+  { id:'b6',  name:'Botol 6 ml',  size:6,  price:4000 },
+  { id:'b12', name:'Botol 12 ml', size:12, price:6000 },
+  { id:'b30', name:'Botol 30 ml', size:30, price:10000 },
+  { id:'b50', name:'Botol 50 ml', size:50, price:15000 },
+  { id:'b100',name:'Botol 100 ml',size:100,price:25000 }
+];
+
+// Kategori beranda (card besar)
+const CATEGORIES = [
+  { key:'parfum',      name:'Parfum',       desc:'Ratusan aroma dengan Kualitas Terbaik', img:'parfum.jpg' },
+  { key:'roomspray',   name:'Room Spray',   desc:'Semprot ruangan, aroma elegan.',        img:'room.png' },
+  { key:'linenspray',  name:'Linen Spray',  desc:'Bantal, sprei, kain—tetap segar.',      img:'linen.png' },
+  { key:'airfresh',    name:'Air Freshener',desc:'Aroma khas Ruangan Ibadahmu',           img:'air.png' },
+  { key:'reed',        name:'Reed Diffuser',desc:'Aroma menyebar alami 24/7.',            img:'reed.png' },
+  { key:'bottle',      name:'Botol',        desc:'Berbagai ukuran & model.',              img:'btl.png' }
+];
+
+// Produk contoh (kamu bisa tambah/ubah). Gambar bisa diganti URL sendiri.
+/** PARFUM — harga per ml berbeda-beda
+  priceMlOptions: [2000, 2500, 3000, ...] -> user pilih satu sesuai aroma/grade
+**/
+const PARFUMS = [
+  { id:'p-aventus', name:'CREED AVENTUS', img:'CREED ADVENTUS.jpg', notes:'Smoky pineapple, woody, masculine icon.', priceMlOptions:[3000,3500,4000] },
+  { id:'p-sauvage', name:'DIOR SAUVAGE', img:'SAUVAGE.jpg', notes:'Fresh spicy ambroxan, versatile.', priceMlOptions:[2500,3000,3500] },
+  { id:'p-aqua', name:'ACQUA DI GIO', img:'ACQUA DI GIO.jpg', notes:'Citrus marine, clean classic.', priceMlOptions:[2000,2500,3000] },
+  { id:'p-blackopium', name:'BLACK OPIUM', img:'BLACK OPIUM.jpg', notes:'Coffee vanilla floral, sweet & bold.', priceMlOptions:[2500,3000] },
+  { id:'p-baccarat', name:'BACCARAT ROUGE', img:'BACCARAT.jpg', notes:'Amber woody, iconic sweetness.', priceMlOptions:[4000,4500,5000] },
+  { id:'p-green-tea', name:'GREEN TEA', img:'GREEN TEA.jpg', notes:'Clean, airy, daily fresh.', priceMlOptions:[2000,2500] },
+  // Tambah sendiri aroma lain dari daftar yang Anda punya
+];
+
+// ROOM SPRAY (harga fix per botol)
+const ROOM_SPRAY = [
+  { id:'rs-afternoon', name:'Afternoon Tea', price:35000, img:'afternoon tea.jpg', desc:'Aroma teh hangat dengan sentuhan citrus lembut.' },
+  { id:'rs-morning',   name:'Morning Haze',  price:35000, img:'morning haze.jpg', desc:'Segar, bersih, mengawali hari dengan ringan.' }
+];
+
+// LINEN SPRAY
+const LINEN_SPRAY = [
+  { id:'ls-powder',  name:'Powder Flower',   price:32000, img:'powder flower.jpg', desc:'Bunga lembut, powdery, menenangkan.' },
+  { id:'ls-santal',  name:'Santal Vanilla',  price:34000, img:'santal vanilla.jpg', desc:'Santal creamy berpadu vanilla hangat.' },
+  { id:'ls-patch',   name:'Sweet Patchouli', price:34000, img:'sweet patchouli.jpg', desc:'Patchouli manis modern, cozy.' }
+];
+
+// AIR FRESHENER
+const AIR_FRESH = [
+  { id:'af-jeddah', name:'Jeddah', price:28000, img:'jeddah.jpg', desc:'Khas Timur Tengah, resinous & warm.' },
+  { id:'af-nabawi', name:'Nabawi', price:28000, img:'nabawi.jpg', desc:'Aroma suci, lembut, damai.' }
+];
+
+// REED DIFFUSER
+const REED = [
+  { id:'rd-pink',  name:'Pink Petal',  price:65000, img:'pink petal.jpg', desc:'Kelopak segar lembut, feminin.' },
+  { id:'rd-lilac', name:'Lilac Milk',  price:65000, img:'lilac milk.jpg', desc:'Lilac creamy, menenangkan.' },
+  { id:'rd-green', name:'Green Oasis',  price:65000, img:'green oasis.jpg', desc:'Hijau segar, natural relaxing.' }
+];
+
+// BOTOL (katalog visual, harga dihitung saat konfigurasi parfum)
+const BOTTLE_SHOWCASE = [
+  { id:'b3',  name:'Botol 3 ml',  img:'https://images.unsplash.com/photo-1585386959984-a4155223168f?q=80&w=1200&auto=format&fit=crop' },
+  { id:'b6',  name:'Botol 6 ml',  img:'https://images.unsplash.com/photo-1604585591282-37785b6c0eb1?q=80&w=1200&auto=format&fit=crop' },
+  { id:'b12', name:'Botol 12 ml', img:'https://images.unsplash.com/photo-1530639834082-05bafb67fbbe?q=80&w=1200&auto=format&fit=crop' },
+  { id:'b30', name:'Botol 30 ml', img:'https://images.unsplash.com/photo-1615634260167-3e3a9b763899?q=80&w=1200&auto=format&fit=crop' },
+  { id:'b50', name:'Botol 50 ml', img:'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?q=80&w=1200&auto=format&fit=crop' },
+  { id:'b100',name:'Botol 100 ml',img:'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop' },
+];
+
+// CG SERIES ( Data produk untuk section baru )
+const CGSERIES = [
+  {id: 'f1',name: 'Black Pium',img: 'black pium.jpg',price:80000,desc: 'Aroma segar dan tahan lama.',},
+  {id: 'f2',name: 'Pink Shifon',img: 'pink shifon.jpg',price:80000,desc: 'Menciptakan suasana ruangan nyaman.',},
+  {id: 'f3',name: 'Romantis',img: 'romantis.jpg',price:80000,desc: 'Memberi kesegaran pada kain & linen.',},
+  {id: 'f4',name: 'Skandalous',img: 'skandalous.jpg',price:80000,desc: 'Menghadirkan aroma mewah di ruangan.',},
+];
+
+/* =========================================================
+   ==== UTIL =====
+   ========================================================= */
+const rp = n => 'Rp' + (n||0).toLocaleString('id-ID');
+const byId = id => document.getElementById(id);
+
+/* =========================================================
+   ==== RENDER HOMEPAGE KATEGORI & TABS =====================
+   ========================================================= */
+const categoryGrid = byId('categoryGrid');
+const tabs = byId('tabs');
+const prodGrid = byId('prodGrid'); 
+
+function renderCategoryCards(){
+  categoryGrid.innerHTML = CATEGORIES.map(c=>`
+    <div class="card">
+      <div class="thumb">
+        <img src="${c.img}" alt="${c.name}">
+        <span class="pill">${c.name}</span>
+      </div>
+      <div class="title">${c.name}</div>
+      <div class="muted">${c.desc}</div>
+      <div class="actions-row">
+        <a href="#tabsWrap" class="btn btn-orange" onclick="selectTab('${c.key}')">Detail</a>
+      </div>
+    </div>
+  `).join('');
+}
+function renderCgSeries() {
+  const cgseriesGrid = document.getElementById("cgseriesGrid");
+  cgseriesGrid.innerHTML = CGSERIES.map(f => `
+    <div class="card small">
+      <div class="thumb"><img src="${f.img}" alt="${f.name}"></div>
+      <div class="title">${f.name}</div>
+      <div class="muted">${f.desc || ''}</div>
+      <div class="actions-row">
+        <button class="btn btn-orange" onclick="addFixed('cgseries','${f.id}')">
+          <i class="fa-solid fa-cart-plus"></i> Buy
+        </button>
+        <button class="btn" onclick='openModal(${JSON.stringify(f)})'>
+          Detail
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectTab(key){
+  // Set tab aktif
+  Array.from(tabs.children).forEach(t=>t.classList.remove('active'));
+  const active = document.querySelector(`.tab[data-key="${key}"]`);
+  if(active) active.classList.add('active');
+
+  // Render produk per kategori
+  if(key==='parfum') renderParfums();
+  if(key==='roomspray') renderSimple(ROOM_SPRAY, 'roomspray');
+  if(key==='linenspray') renderSimple(LINEN_SPRAY, 'linenspray');
+  if(key==='airfresh') renderSimple(AIR_FRESH, 'airfresh');
+  if(key==='reed') renderSimple(REED, 'reed');
+  if(key==='bottle') renderBottles();
+}
+
+function renderTabs(){
+  const list = [
+    {key:'parfum', label:'Parfum'},
+    {key:'roomspray', label:'Room Spray'},
+    {key:'linenspray', label:'Linen Spray'},
+    {key:'airfresh', label:'Air Freshener'},
+    {key:'reed', label:'Reed Diffuser'},
+    {key:'bottle', label:'Botol'}
+  ];
+  tabs.innerHTML = list.map((x,i)=>`
+    <button class="tab ${i===0?'active':''}" data-key="${x.key}" onclick="selectTab('${x.key}')">${x.label}</button>
+  `).join('');
+  // default show
+  selectTab('parfum');
+}
+
+function renderParfums(){
+  prodGrid.innerHTML = PARFUMS.map(p=>`
+    <div class="card">
+      <div class="thumb"><img src="${p.img}" alt="${p.name}"></div>
+      <div class="title">${p.name}</div>
+      <div class="muted">${p.notes||''}</div>
+      <div class="actions-row">
+        <button class="btn btn-orange" onclick="openPerfumeModal('${p.id}')"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+        <button class="btn" onclick="openModal('Romantic Wish','img/parfum.jpg','Aroma manis segar cocok untuk segala suasana')">
+  Detail
+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderSimple(arr, type){
+  // Produk dengan harga fix & qty 1 per add
+  prodGrid.innerHTML = arr.map(p=>`
+    <div class="card">
+      <div class="thumb"><img src="${p.img}" alt="${p.name}"></div>
+      <div class="title">${p.name}</div>
+      <div class="muted">${p.desc||''}</div>
+      <div class="actions-row">
+        <button class="btn btn-orange" onclick="addFixed('${type}','${p.id}')"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+        <button class="btn" onclick="addFixed('${type}','${p.id}', true)">Detail</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBottles(){
+  prodGrid.innerHTML = BOTTLE_SHOWCASE.map(b=>`
+    <div class="card">
+      <div class="thumb"><img src="${b.img}" alt="${b.name}"></div>
+      <div class="title">${b.name}</div>
+      <div class="muted">Cocok untuk koleksi & hadiah.</div>
+      <div class="actions-row">
+        <button class="btn" onclick="selectTab('parfum')"><i class="fa-solid fa-wand-magic-sparkles"></i> Pakai untuk Parfum</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* =========================================================
+   ==== PERFUME MODAL (CONFIG) =============================
+   ========================================================= */
+const modal = byId('perfumeModal');
+const pfTitle = byId('pfTitle');
+const pfImg = byId('pfImg');
+const pfDesc = byId('pfDesc');
+const pfPriceMl = byId('pfPriceMl');
+const pfMl = byId('pfMl');
+const pfBottle = byId('pfBottle');
+const pfEstimate = byId('pfEstimate');
+
+let currentPerfume = null;
+
+function openPerfumeModal(id){
+  currentPerfume = PARFUMS.find(x=>x.id===id);
+  if(!currentPerfume) return;
+  pfTitle.textContent = currentPerfume.name;
+  pfImg.src = currentPerfume.img;
+  pfDesc.textContent = currentPerfume.notes||'';
+
+  // isi opsi harga per ml
+  pfPriceMl.innerHTML = currentPerfume.priceMlOptions.map(v=>`<option value="${v}">Rp ${v.toLocaleString('id-ID')} / ml</option>`).join('');
+  // isi opsi botol dari master
+  pfBottle.innerHTML = BOTTLES.map(b=>`<option value="${b.id}" data-price="${b.price}">${b.name} ( ${b.size} ml ) — ${rp(b.price)}</option>`).join('');
+
+  pfMl.value = 30;
+  updateEstimate();
+  modal.classList.add('open');
+}
+
+function updateEstimate(){
+  const perMl = Number(pfPriceMl.value||0);
+  const ml = Number(pfMl.value||0);
+  const bottle = BOTTLES.find(b=>b.id===pfBottle.value);
+  const bottlePrice = bottle ? bottle.price : 0;
+  // Validasi: ml tidak melebihi botol (opsional, bisa dimatikan)
+  if(bottle && ml > bottle.size){
+    pfMl.value = bottle.size;
+  }
+  const total = (Number(pfMl.value)*perMl) + bottlePrice;
+  pfEstimate.textContent = rp(total);
+}
+
+pfPriceMl.addEventListener('change', updateEstimate);
+pfMl.addEventListener('input', updateEstimate);
+pfBottle.addEventListener('change', updateEstimate);
+
+byId('closeModal').addEventListener('click', ()=> modal.classList.remove('open'));
+
+/* =========================================================
+   ==== KERANJANG ==========================================
+   ========================================================= */
+const cart = [];
+const cartDrawer = byId('cartDrawer');
+const cartItems = byId('cartItems');
+const cartCount = byId('cartCount');
+const subTotal = byId('subTotal');
+const shipFee = byId('shipFee');
+const grandTotal = byId('grandTotal');
+
+function openCart(){ cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden','false'); }
+function closeCart(){ cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true'); }
+byId('openCart').addEventListener('click', openCart);
+byId('closeCart').addEventListener('click', closeCart);
+
+function addToCart(item, openAfter=true){
+  cart.push(item);
+  renderCart();
+  if(openAfter) openCart();
+}
+function removeFromCart(idx){
+  cart.splice(idx,1);
+  renderCart();
+}
+function clearCart(){ cart.length=0; renderCart(); }
+byId('clearCart').addEventListener('click', clearCart);
+
+function renderCart(){
+  cartItems.innerHTML = cart.map((it,idx)=>`
+    <div class="cart-item">
+      <img src="${it.img}" alt="">
+      <div>
+        <div style="display:flex; justify-content:space-between; gap:6px">
+          <strong>${it.name}</strong>
+          <button class="btn" onclick="removeFromCart(${idx})" title="Hapus"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="muted" style="margin-top:4px">${it.meta||''}</div>
+        <div style="margin-top:6px; font-weight:700">${rp(it.subtotal)}</div>
+      </div>
+      <div style="text-align:right; color:#ffdda8">${it.qty?('x'+it.qty):''}</div>
+    </div>
+  `).join('');
+  cartCount.textContent = cart.length;
+
+  const sub = cart.reduce((s,x)=>s + x.subtotal, 0);
+  subTotal.textContent = rp(sub);
+  const estimateShip = sub>0 ? 10000 : 0; // bisa diganti logika real
+  shipFee.textContent = rp(estimateShip);
+  grandTotal.textContent = rp(sub + estimateShip);
+}
+
+// Add produk harga fix (room/linen/airfresh/reed)
+function addFixed(type, id, buyNow=false){
+  const db = {roomspray:ROOM_SPRAY, linenspray:LINEN_SPRAY, airfresh:AIR_FRESH, reed:REED, cgseries:CGSERIES}[type];
+  const p = db.find(x=>x.id===id);
+  if(!p) return;
+  const item = {
+    type, id:p.id, name:`${p.name} (${type})`, img:p.img,
+    qty:1, unit:p.price, subtotal:p.price,
+    meta:p.desc||''
+  };
+  addToCart(item, !buyNow);
+  if(buyNow){ openCart(); }
+}
+
+// Dari modal parfum
+function modalToCart(buyNow=false){
+  if(!currentPerfume) return;
+  const ml = Number(pfMl.value||0);
+  const perMl = Number(pfPriceMl.value||0);
+  const bottle = BOTTLES.find(b=>b.id===pfBottle.value);
+  const bottlePrice = bottle? bottle.price : 0;
+  const line = (ml*perMl) + bottlePrice;
+
+  const meta = `Harga/ml: ${rp(perMl)} • ${ml} ml • Botol: ${bottle? bottle.name : '-'} (${rp(bottlePrice)})`;
+  const item = {
+    type:'parfum', id:currentPerfume.id,
+    name:`${currentPerfume.name} (Parfum)`,
+    img: currentPerfume.img,
+    qty:1, unit:line, subtotal:line, meta
+  };
+  addToCart(item, !buyNow);
+  if(buyNow) openCart();
+}
+byId('pfAddCart').addEventListener('click', ()=>modalToCart(false));
+byId('pfBuyNow').addEventListener('click', ()=>modalToCart(true));
+
+/* =========================================================
+   ==== CHECKOUT VIA WHATSAPP ==============================
+   ========================================================= */
+function buildWaText(){
+  const name = (byId('custName').value||'-').trim();
+  const addr = (byId('custAddr').value||'-').trim();
+  const ship = byId('shippingMethod').value;
+  const pay  = byId('payMethod').value;
+  const sub = cart.reduce((s,x)=>s + x.subtotal, 0);
+  const shipCost = sub>0 ? 10000 : 0;
+  const grand = sub + shipCost;
+
+  const lines = [];
+  lines.push(`Halo Admin Copa Gabana Parfum,%0A%0ASaya ingin melakukan pemesanan:`);
+  cart.forEach((it,i)=>{
+    lines.push(`${i+1}. ${encodeURIComponent(it.name)} — ${encodeURIComponent(it.meta||'')}`);
+    lines.push(`   Subtotal: ${encodeURIComponent(rp(it.subtotal))}%0A`);
+  });
+  lines.push(`Subtotal: ${encodeURIComponent(rp(sub))}`);
+  lines.push(`Ongkir (estimasi): ${encodeURIComponent(rp(shipCost))}`);
+  lines.push(`Total: ${encodeURIComponent(rp(grand))}%0A`);
+  lines.push(`Nama: ${encodeURIComponent(name)}`);
+  lines.push(`Alamat: ${encodeURIComponent(addr)}`);
+  lines.push(`Pengiriman: ${encodeURIComponent(ship)}`);
+  lines.push(`Pembayaran: ${encodeURIComponent(pay)}%0A`);
+  lines.push(`Mohon konfirmasi ketersediaan & total final. Terima kasih.`);
+  return lines.join('%0A');
+}
+
+byId('checkoutBtn').addEventListener('click', ()=>{
+  if(cart.length===0){ alert('Keranjang masih kosong.'); return; }
+  const url = `https://wa.me/${ADMIN_WA}?text=${buildWaText()}`;
+  window.open(url,'_blank');
+});
+
+/* =========================================================
+   ==== NAV/FOOTER INIT ====================================
+   ========================================================= */
+function initHeaderFooter(){
+  byId('yearNow').textContent = new Date().getFullYear();
+  byId('socIG').href = SOCIAL.instagram;
+  byId('socTT').href = SOCIAL.tiktok;
+  byId('socWA').href = SOCIAL.whatsapp;
+  byId('chatCS').href = SOCIAL.whatsapp;
+  byId('btnIG').href = SOCIAL.instagram;
+}
+
+/* =========================================================
+   ==== BRANCH RENDER ======================================
+   ========================================================= */
+function renderBranches(){
+  byId('branchList').innerHTML = BRANCHES.map(b=>`
+    <div class="branch">
+      <div>
+        <div style="font-weight:700">${b.name}</div>
+        <div class="muted">${b.addr}</div>
+      </div>
+      <a class="go" href="${b.maps}" target="_blank"><i class="fa-solid fa-map-location-dot"></i> Buka Maps</a>
+    </div>
+  `).join('');
+}
+
+// Buka modal dengan data produk
+function openModal(name, img, desc){
+  document.getElementById("modalTitle").innerText = name;
+  document.getElementById("modalImg").src = img;
+  document.getElementById("modalDesc").innerText = desc;
+  document.getElementById("productModal").style.display = "block";
+}
+
+// Tutup modal
+document.querySelector(".close").onclick = function() {
+  document.getElementById("productModal").style.display = "none";
+}
+
+// Klik di luar modal untuk menutup
+window.onclick = function(event) {
+  const modal = document.getElementById("productModal");
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+
+/* =========================================================
+   ==== BOOT ===============================================
+   ========================================================= */
+renderCategoryCards();
+renderTabs();
+initHeaderFooter();
+renderBranches();
+renderCgSeries();
+</script>
+</body>
+</html>
